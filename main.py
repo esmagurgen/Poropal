@@ -1,10 +1,10 @@
 import sys 
 from PySide6.QtWidgets import QApplication,QWidget,QLabel
 from PySide6.QtCore import Qt
-
+from PySide6.QtGui import QPixmap
 class PoroWindow(QWidget):
-    def _init_(self):
-     super()._init_()
+    def __init__(self):
+     super().__init__()
 
 
      self.setWindowTitle("PoroPal")
@@ -15,19 +15,29 @@ class PoroWindow(QWidget):
      self.setAttribute(
         Qt.WidgetAttribute.WA_TranslucentBackground
     )
-    #gecıcı yazı 
-     self.label=QLabel("hello,PoroPal!",self)
-     self.label.setStyleSheet(
-        "color:black;font-size:24px;"
-    )
+    #Poro gorselını yukleme
+     self.label=QLabel(self)
+     self.poro_image=QPixmap("assets/poro.png")
+
+     #gorselın boyutunu ayarlama
+     self.label.setPixmap(
+       self.poro_image.scaled(
+         220,
+         220,
+         Qt.AspectRatioMode.KeepAspectRatio,
+         Qt.TransformationMode.SmoothTransformation
+       )
+     )
      self.label.adjustSize()
-     self.label.move(30,30)
+     self.label.move(0,0)
 
    #fare islemlerını pencerenın algılanmasını saglar
      self.label.setAttribute(
        Qt.WidgetAttribute.WA_TransparentForMouseEvents
    )
 
+   #pencere boyutunu ayarlama 
+     self.resize(220,220)
   #surukleme konumunu tutar.
      self.drag_position=None
 
